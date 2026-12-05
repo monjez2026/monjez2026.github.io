@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتبة المنجز الذكي</title>
-<meta name="description" content="تلقينات ومهارات الذكاء الاصطناعي من مقاطع المنجز الذكي، جاهزة للنسخ.">
-<meta property="og:title" content="مكتبة المنجز الذكي">
-<meta property="og:description" content="تلقينات ومهارات الذكاء الاصطناعي من مقاطع المنجز الذكي، جاهزة للنسخ.">
+<title>المنجز الذكي: نبني لك أداتك بالذكاء الاصطناعي</title>
+<meta name="description" content="المنجز الذكي: أدوات ومواقع وأتمتة تُبنى بحسب حاجتك، ومكتبة تلقينات ومهارات من مقاطعنا جاهزة للنسخ.">
+<meta property="og:title" content="المنجز الذكي">
+<meta property="og:description" content="أدوات ومواقع وأتمتة تُبنى بحسب حاجتك، ومكتبة تلقينات ومهارات جاهزة للنسخ.">
 <style>
 @font-face{font-family:"ThS";src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"ThS";src:url(fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -44,22 +44,94 @@ input[type=search]{width:100%;padding:.75rem 1rem;border-radius:12px;border:1px 
 .note{margin:.6rem 0 0;color:var(--muted);font-size:.92rem}
 .item a.video{display:inline-block;margin-top:.6rem;color:var(--accent);font-weight:500;text-decoration:none}
 .empty{text-align:center;color:var(--muted);padding:40px 12px;border:1px dashed var(--line);border-radius:14px}
+section{margin-bottom:34px;scroll-margin-top:16px}
+section>h2{font-family:"ThD","ThS",serif;font-size:1.45rem;margin:0 0 .3rem}
+section>p.sub{margin:0 0 14px;color:var(--muted)}
+.hero h1{font-size:2.1rem;line-height:1.35}
+.hero .lead{font-size:1.08rem;color:var(--ink);margin:.5rem 0 1.1rem}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h3{margin:0 0 .25rem;font-size:1.02rem}
+.box p{margin:0;color:var(--muted);font-size:.93rem}
+.box .soon{color:var(--accent);font-size:.82rem;font-weight:500}
+form.req{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+form.req label.q{display:block;font-weight:700;margin:14px 0 6px}
+form.req label.q:first-child{margin-top:0}
+form.req textarea,form.req input[type=text]{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit}
+form.req textarea{min-height:96px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--code)}
+.opt input{accent-color:var(--accent);width:18px;height:18px}
+.send{margin-top:16px;width:100%;border:0;border-radius:12px;padding:.85rem 1rem;background:var(--accent);color:var(--accent-ink);
+  font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;min-height:48px}
+.send:disabled{opacity:.6;cursor:default}
+form.req input.hp{position:absolute;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.msg{margin-top:12px;padding:12px;border-radius:10px;background:var(--code)}
+.msg[hidden]{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>مكتبة المنجز الذكي</h1>
-    <p>كل تلقينة ومهارة في مقاطعنا، جاهزة للنسخ والتطبيق.</p>
+  <header class="hero">
+    <h1>المنجز الذكي</h1>
+    <p class="lead">عندك عمل يتكرر كل يوم ويأخذ وقتك؟ نبني لك أداة أو موقعًا يسويه عنك، بالذكاء الاصطناعي وعلى مقاس شغلك.</p>
   </header>
   <nav class="links">
-    <a id="l-telegram" class="primary" hidden>قناة التليجرام</a>
-    <a id="l-tiktok" target="_blank" rel="noopener">حسابنا في تيك توك</a>
-    <a id="l-whatsapp" target="_blank" rel="noopener">اطلب خدمة عبر واتساب</a>
+    <a class="primary" href="#request">اطلب خدمتك</a>
+    <a href="#library">مكتبة التلقينات</a>
+    <a id="l-telegram" target="_blank" rel="noopener" hidden>قناة التليجرام</a>
+    <a id="l-tiktok" target="_blank" rel="noopener" hidden>حسابنا في تيك توك</a>
   </nav>
-  <input type="search" id="q" placeholder="ابحث باسم الأداة أو المهمة…" aria-label="بحث">
-  <main id="list"></main>
+
+  <section id="services">
+    <h2>ماذا نبني؟</h2>
+    <p class="sub">كل طلب يُبنى بحسب حاجة صاحبه.</p>
+    <div class="grid">
+      <div class="box"><h3>أدوات خاصة بعملك</h3><p>أداة تختصر عملًا يدويًّا: إدخال بيانات، تقارير، متابعة عملاء.</p></div>
+      <div class="box"><h3>مواقع وصفحات</h3><p>موقع تعريفي أو صفحة لمنتجك، مع نموذج طلب أو حجز.</p></div>
+      <div class="box"><h3>أتمتة</h3><p>ربط برامجك ببعضها حتى يمشي العمل المتكرر وحده.</p></div>
+      <div class="box"><h3>إضافات للمتصفح</h3><p>إضافة تسهّل شغلك في موقع تستعمله كل يوم.</p></div>
+    </div>
+  </section>
+
+  <section id="products" hidden>
+    <h2>منتجات جاهزة</h2>
+    <p class="sub">إن كانت حاجتك من هذه فهي أسرع وأوفر من البناء الخاص.</p>
+    <div class="grid" id="plist"></div>
+  </section>
+
+  <section id="request">
+    <h2>اطلب خدمتك</h2>
+    <p class="sub">أربعة أسئلة قصيرة، ونرد عليك بإذن الله.</p>
+    <form class="req" id="req" novalidate>
+      <label class="q" for="f-want">1. ماذا تريد أن نبني لك؟</label>
+      <textarea id="f-want" name="want" required minlength="8" placeholder="اكتبها بكلامك، مثل: أبغى نظام حجوزات لعيادتي"></textarea>
+      <label class="q" for="f-activity">2. ما نشاطك أو مجال عملك؟</label>
+      <input type="text" id="f-activity" name="activity" required placeholder="مثل: عيادة أسنان، متجر عطور، مكتب محاماة">
+      <label class="q" id="lb-budget">3. كم ميزانيتك التقريبية؟</label>
+      <div class="opts" id="budgets" role="radiogroup" aria-labelledby="lb-budget"></div>
+      <label class="q" id="lb-deadline">4. متى تحتاجه؟</label>
+      <div class="opts" id="deadlines" role="radiogroup" aria-labelledby="lb-deadline"></div>
+      <label class="q" for="f-name">اسمك</label>
+      <input type="text" id="f-name" name="name" autocomplete="name" required>
+      <label class="q" for="f-contact" id="lb-contact" hidden>كيف نرد عليك؟</label>
+      <input type="text" id="f-contact" name="contact" placeholder="رقم جوالك أو بريدك أو حسابك" hidden>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit" id="send">أرسل الطلب</button>
+      <div class="msg" id="msg" role="status" hidden></div>
+    </form>
+  </section>
+
+  <section id="library">
+    <h2>مكتبة التلقينات</h2>
+    <p class="sub">كل تلقينة ومهارة في مقاطعنا، جاهزة للنسخ والتطبيق.</p>
+    <input type="search" id="q" placeholder="ابحث باسم الأداة أو المهمة…" aria-label="بحث">
+    <main id="list"></main>
+  </section>
   <footer>المنجز الذكي</footer>
 </div>
 <script>
@@ -87,10 +159,52 @@ document.addEventListener('click', async e => {
   catch { const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
   b.textContent = 'نُسخت'; setTimeout(()=> b.textContent='نسخ', 1500);
 });
+// ── طلب الخدمة ──
+// request.endpoint في prompts.json: عنوان يستقبل الطلب (خادم المنظومة). ما دام فارغًا يُرسَل الطلب رسالةً جاهزة عبر واتساب.
+let RQ = {};
+function setupRequest(d){
+  RQ = Object.assign({budgets:[], deadlines:[], endpoint:''}, d.request||{}); RQ.whatsapp = d.whatsapp||'';
+  const radios = (id,name,arr) => document.getElementById(id).innerHTML = arr.map(o =>
+    `<label class="opt"><input type="radio" name="${name}" value="${esc(o.label||o)}" required><span>${esc(o.label||o)}</span></label>`).join('');
+  radios('budgets','budget',RQ.budgets); radios('deadlines','deadline',RQ.deadlines);
+  const prods = (d.products||[]);
+  if (prods.length){ document.getElementById('products').hidden = false;
+    document.getElementById('plist').innerHTML = prods.map(p => `<div class="box"><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p>${
+      p.url ? `<a class="video" href="${esc(p.url)}" target="_blank" rel="noopener">افتحها</a>` : (p.soon ? '<span class="soon">قريبًا</span>' : '')}</div>`).join(''); }
+  if (RQ.endpoint){ for (const id of ['lb-contact','f-contact']) document.getElementById(id).hidden = false;
+    document.getElementById('f-contact').required = true; }
+  else if (RQ.whatsapp) document.getElementById('send').textContent = 'أرسل الطلب عبر واتساب';
+  else document.getElementById('request').hidden = true;
+}
+document.getElementById('req').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('msg'), btn = document.getElementById('send');
+  const say = t => { msg.textContent = t; msg.hidden = false; };
+  const v = Object.fromEntries(new FormData(f));
+  if ((v.want||'').trim().length < 8){ say('اكتب طلبك بتفصيل أكثر قليلًا حتى نفهمه.'); f.want.focus(); return; }
+  if (!f.checkValidity()){ say('أكمل الأسئلة كلها من فضلك.'); f.reportValidity(); return; }
+  if (v.website) return;
+  const low = (RQ.budgets.find(b => (b.label||b) === v.budget)||{}).ready_products;
+  const done = 'وصل طلبك، شكرًا لك. نرد عليك بإذن الله.' + (low ? ' ولميزانيتك شاهد المنتجات الجاهزة في أعلى الصفحة، فقد تكفيك.' : '');
+  if (RQ.endpoint){
+    btn.disabled = true;
+    try {
+      const r = await fetch(RQ.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign(v,{src:'site'}))});
+      if (!r.ok) throw 0;
+      f.reset(); say(done);
+    } catch { say('تعذّر الإرسال الآن. أعد المحاولة بعد قليل.'); }
+    btn.disabled = false; return;
+  }
+  const text = ['السلام عليكم، هذا طلب خدمة من صفحة المنجز الذكي:', '', 'ماذا أريد: ' + v.want.trim(), 'نشاطي: ' + v.activity.trim(),
+                'الميزانية: ' + v.budget, 'الموعد: ' + v.deadline, 'الاسم: ' + v.name.trim()].join('\n');
+  window.open(RQ.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  say('فُتحت لك رسالة الطلب جاهزة في واتساب. اضغط إرسال هناك ليصلنا.' + (low ? ' ولميزانيتك شاهد المنتجات الجاهزة في أعلى الصفحة، فقد تكفيك.' : ''));
+});
 document.getElementById('q').addEventListener('input', e => render(e.target.value));
 fetch('prompts.json', {cache:'no-cache'}).then(r=>r.json()).then(d => {
   const set = (id,url) => { const a=document.getElementById(id); if(url){a.href=url;a.hidden=false;} else a.hidden=true; };
-  set('l-telegram', d.telegram); set('l-tiktok', d.tiktok); set('l-whatsapp', d.whatsapp);
+  set('l-telegram', d.telegram); set('l-tiktok', d.tiktok);
+  setupRequest(d);
   items = (d.items||[]).slice().sort((a,b)=> String(b.date).localeCompare(String(a.date)));
   render('');
   if (location.hash){ const el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
